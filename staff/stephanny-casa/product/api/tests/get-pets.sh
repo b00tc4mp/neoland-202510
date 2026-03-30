@@ -1,0 +1,1 @@
+curl -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWI0NzEzZGFhNjQxMGVhYmNhZmNhZWEiLCJpYXQiOjE3NzM0MzMyMTUsImV4cCI6MTc3MzQzNjgxNX0.5NQgE25IQd3PELKupsZ1kMA_UTIwZ8IiDbxnOE8iPD8' http://localhost:8080/pets -v
