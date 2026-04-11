@@ -1,0 +1,1 @@
+curl -X PATCH -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWJkYTIzMjJhZDg1ZGMxOWNhZjYzMDMiLCJpYXQiOjE3NzQyMDk3MDgsImV4cCI6MTc3NDIxMzMwOH0.ksqG1hFqcFgvefTSlG7w4Rq7seQNrCUHVx5ye5PYvk8' -H 'Content-Type: application/json' -d '{"username":"Jacky"}' http://localhost:8080/users/me/username -v

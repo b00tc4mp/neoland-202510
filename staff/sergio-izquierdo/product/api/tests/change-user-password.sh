@@ -1,0 +1,1 @@
+curl -X PATCH -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQiLCJpYXQiOjE3NzI1NjQ5MTN9.buC6EvTLKDak1M-EGkon_FVQ2Ao1la6w2SuVvMjJyms' -H 'Content-Type: application/json' -d '{"password":"123123123", "newPassword":"12345678", "newPasswordRepeat":"12345678"}'  http://localhost:8080/users/me/password -v

@@ -1,0 +1,1 @@
+curl -X DELETE -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWJkYTIzMjJhZDg1ZGMxOWNhZjYzMDMiLCJpYXQiOjE3NzQxMjcxMzMsImV4cCI6MTc3NDEzMDczM30.HQ6geKkGfNZrkS-0wGYHNIthRqbDT9WWy_1TLdiMqMo' http://localhost:8080/pets/69befa8770682f224517dd95 -v

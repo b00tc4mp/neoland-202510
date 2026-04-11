@@ -1,0 +1,71 @@
+
+import { Form } from './components/commons/Form'
+import { Field } from './components/commons/Field'
+import { Title } from './components/commons/Title'
+import { Button } from './components/commons/Button'
+import { Anchor } from './components/commons/Anchor'
+
+import { useContext } from '../context'
+
+import { logic } from '../logic'
+
+import { logger } from '../logger'
+
+export function AddPet({ onGoToHome }) {
+    logger.debug('AddPet -> call')
+
+    const { onError } = useContext()
+
+    const handleBackClick = event => {
+        event.preventDefault()
+
+        onGoToHome()
+    }
+
+    const handleAddPetSubmit = event => {
+        event.preventDefault()
+
+        const form = event.target
+
+        const name = form.name.value
+        const birthdate = form.birthdate.value
+        const weight = Number(form.weight.value)
+        const image = form.image.value
+
+        try {
+            logic.addPet(name, birthdate, weight, image)
+                .then(() => {   // si todo ha ido bien en el callback de logic
+                    form.reset()
+
+                    onGoToHome()
+                })
+                .catch(error => onError(error))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
+    logger.debug('AddPet -> render')
+
+    return <div className="p-4">
+        <Title>MyPet</Title>
+
+        <div className="flex justify-end p-4">
+            {/*<h2 className="font-bold">Add Pet</h2>*/}
+
+            <Anchor onClick={handleBackClick}>&lt; Back</Anchor>
+        </div>
+
+        <Form onSubmit={handleAddPetSubmit}>
+            <Field alias="name" type="text">Name</Field>
+
+            <Field alias="birthdate" type="date">Birthdate</Field>
+
+            <Field alias="weight" type="number">Weight (kg)</Field>
+
+            <Field alias="image" type="url">Image</Field>
+
+            <Button className="self-center mt-4" type="submit">Add Pet</Button>
+        </Form>
+    </div>
+}
