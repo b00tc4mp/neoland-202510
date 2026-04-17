@@ -1,0 +1,122 @@
+VITE
+========================================================================================
+
+- Inicializar package.json
+npm init -y
+
+- El package.json debe de tener incluido módulos para usar import / export
+type : module
+
+- Cargar dependencias de desarrollo. (mira el package.json e instala todo lo del package.json de un proyecto existente)
+npm install
+
+- Instalamos react
+npm install react react-dom
+
+- Instalar vite y plugin-react como dependencia de desarrollo
+npm install vite --save-dev
+npm i -D vite @vitejs/plugin-react
+
+- Agregamos : vite.config.js a la raiz del proyecto
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+    plugins: [react()]
+})
+
+- Ejecutar vite
+npm vite
+npx vite
+
+========================================================================================
+Forma antigua de instalar vite
+npm init -y
+npm install vite
+npx vite
+
+Forma nueva de instalar vite
+npm create vite@latest mi-proyecto
+cd mi-proyecto
+npm install
+npm run dev
+
+- Ver árbol de dependencias nivel de profundidad 10
+npm list --depth:10
+========================================================================================
+
+
+NODE
+========================================================================================
+- Tunel con cloudflared
+cloudflared tunnel --url http://localhost:8080
+
+Debug en Node
+node --inspect-brk index.js
+
+
+GIT
+========================================================================================
+TAGS
+git tag v0.17
+git tag -a v1.0.0 -m "Primera versión estable"
+git tag -a v1.0.0 3f2a1b7 -m "Marcando versión en commit anterior"      Tag a un commit específico
+git push origin v1.0.0      Subir un tag específico
+git push --tags    Subir todos los tags
+git tag --list
+
+
+RAMAS
+git checkout product
+git checkout -b product-2
+git push -u origin product-2
+
+
+Imagenes
+========================================================================================
+Original Simba
+https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXM3YjY4aDF6bHhtN29lZDlxYzBvZDRuOGFtN3ZoYmt6MHVzMXYzeCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vyBYO8ENb4eDFpYmDI/giphy.gif
+
+Boxer
+https://media.istockphoto.com/id/2167637826/photo/a-young-boxer-puppy-listening-with-a-head-tilt.jpg?s=1024x1024&w=is&k=20&c=2Jp54pkcUe8YMnOlWhimRGy66eboTkCBfK02doGm67s=
+
+Gato 01
+https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=2643&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+
+Tofirulo
+https://www.prodograw.com/wp-content/uploads/2025/09/English-Cocker-Spaniel-2-1.jpg
+
+Cloe
+https://scontent-dub4-1.xx.fbcdn.net/v/t39.30808-6/485150084_1045939204234439_7600454393528770201_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_ohc=KcOsTItW7GkQ7kNvwErXEpw&_nc_oc=AdnearKakNtuR-ZXxBKeee1zZIr7WzWx7-Re5O9SVRuEZPnqhI3lxsfpTg63Ve7KuXo&_nc_zt=23&_nc_ht=scontent-dub4-1.xx&_nc_gid=v7uql_B-yyYChwLJ7aYaBQ&oh=00_AftcWdLqKrH5L3y7iTLrXqAfpCz_HiAq0p7c1jGhthbyxA&oe=699BC49F
+
+
+Debug
+========================================================================================
+cTRL + Shift + p
+Debug attach node process
+
+
+React Router
+========================================================================================
+npm install react-router
+
+EXtensio VSCode
+========================================================================================
+image preview
+
+
+MONGO
+========================================================================================
+show databases
+use product
+show collections
+db.users.insertOne({})
+db.users.find()
+db.users.getIndexes()
+db.dropDatabase()
+
+COM
+========================================================================================
+npm install ../com
+npm i ../com
