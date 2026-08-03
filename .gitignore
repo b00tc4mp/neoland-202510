@@ -137,3 +137,17 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Dependencias y archivos generados
+**/node_modules/
+**/.vite/
+**/dist/
+**/coverage/
+
+# Variables privadas
+**/.env
+!**/.env.example
+
+
+# macOS
+.DS_Store

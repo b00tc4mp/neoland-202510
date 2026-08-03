@@ -1,0 +1,98 @@
+/* === TOKENS ENTÉRATE ===
+   Basado en el diseño de referencia de Figma.
+   Se usan como CSS variables consumidas con clases Tailwind arbitrarias:
+     bg-[color:var(--brand-yellow)]  text-[color:var(--foreground)]
+*/
+
+:root {
+    --brand-yellow: #FFE44D;
+    --brand-blue: #2F6BFF;
+    --brand-purple: #7B5CFF;
+    --brand-coral: #FF6B4A;
+    --brand-orange: #FF9538;
+    --brand-red: #E9483B;
+    --brand-pink: #E23AA9;
+    --brand-green: #4FA870;
+    --brand-neon: #A3FF3F;
+
+    --background: #FBF9F1;
+    --foreground: #1A1A1A;
+    --muted: #F1EFE7;
+    --muted-foreground: #6B6B62;
+    --border: #E5E2D6;
+    --card: #FFFFFF;
+    --card-foreground: #1A1A1A;
+    --destructive: #E9483B;
+
+    /* Fondos de sección. Valores exactos del diseño de referencia.
+       --surface-warm: blanco cálido de "Cómo funciona" y "Planes parecidos".
+       --surface-tint: crema algo más saturado de "Cositas ocultas", que debe
+       distinguirse de la sección siguiente. */
+    --surface-warm: oklch(0.98 0.005 90);
+    --surface-tint: oklch(0.96 0.015 85);
+
+    --radius: 0.875rem;
+
+    /* Espacio sobre el contenido del Header: un mínimo fijo que siempre se ve, más el
+       hueco del notch/Dynamic Island (0 en pantallas sin él). */
+    --header-pad-top: calc(0.5rem + env(safe-area-inset-top));
+
+    /* Alto real del Header sticky: 3.5rem de contenido + 1px de borde inferior + ese espacio.
+       Las cabeceras sticky (Explorar) se enganchan justo debajo con
+       top-[var(--header-offset)] para que no quede ni salto ni solape. */
+    --header-offset: calc(3.5rem + 1px + var(--header-pad-top));
+
+    /* Hueco que el Layout reserva al final del contenido para que la MobileTabBar fija no
+       tape nada: el pb-6 de <main> más el pb-20 del contenedor. Las secciones que deben
+       llegar hasta la barra lo pintan con su propio fondo. */
+    --content-bottom: calc(1.5rem + 5rem);
+
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+
+/* En desktop no hay MobileTabBar (el Layout usa md:pb-0), así que solo queda el pb-6. */
+@media (min-width: 768px) {
+    :root {
+        --content-bottom: 1.5rem;
+    }
+}
+
+/* `overflow-x: clip` en vez de `hidden`: hidden convierte html/body en contenedor de scroll
+   (el overflow-y pasa de visible a auto) y eso ROMPE position: sticky en los descendientes.
+   `clip` recorta igual el desbordamiento horizontal pero no crea contenedor de scroll,
+   así que el Header y la cabecera de Explorar pueden quedarse pegados arriba. */
+html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    font-weight: 800;
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+}
+
+/* Marker amarillo del diseño de referencia — resalta la sílaba TÉ del logo */
+.mark-yellow {
+    background-image: linear-gradient(120deg, var(--brand-yellow), var(--brand-yellow));
+    background-repeat: no-repeat;
+    background-size: 100% 55%;
+    background-position: 0 80%;
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}

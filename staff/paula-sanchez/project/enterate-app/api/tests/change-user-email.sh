@@ -1,0 +1,2 @@
+# uso: TOKEN=<jwt> sh change-user-email.sh
+curl -X PATCH -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"email":"an@drew.com","newEmail":"an@drew2.com","newEmailRepeat":"an@drew2.com"}' http://localhost:8080/users/me/email -v
